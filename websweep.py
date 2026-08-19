@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 # Function to fetch HTML content
 def fetch_html_content(url, headers=None):
     try:
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=10)
         if response.status_code == 200:
             return response.text
         else:
@@ -80,7 +80,7 @@ def perform_whois_lookup(domain):
 # Function to analyze response headers
 def analyze_response_headers(url):
     try:
-        response = requests.head(url)
+        response = requests.head(url, timeout=10)
         headers = response.headers
         print("Response Headers:")
         for header, value in headers.items():
@@ -91,7 +91,7 @@ def analyze_response_headers(url):
 # Function to perform directory and file enumeration
 def enumerate_directories_files(url):
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=10)
         if response.status_code == 200:
             print("Directory and File Enumeration:")
             # Example: Extracting links from HTML content for demonstration
@@ -107,7 +107,7 @@ def enumerate_directories_files(url):
 # Function to discover users
 def discover_users(url):
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=10)
         if response.status_code == 200:
             # Example: Extracting email addresses from HTML content for demonstration
             soup = BeautifulSoup(response.text, 'html.parser')
